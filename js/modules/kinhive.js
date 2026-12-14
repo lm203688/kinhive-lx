@@ -70,7 +70,7 @@ export function makeKinhive(config, ctx) {
     if (!name) return { ok: false, error: 'Enter a name.' };
     const existing = await listMembers();
     if (!isPro() && existing.length >= FREE_MEMBERS) {
-      return { ok: false, error: 'Family member limit reached (up to ' + FREE_MEMBERS + ' in Free). Pro removes the limit \u2014 coming soon.' };
+      return { ok: false, error: 'Family member limit reached (up to ' + FREE_MEMBERS + ' in Free). Pro removes the limit.' };
     }
     if (existing.length >= MAX_MEMBERS) return { ok: false, error: 'Family member limit reached (' + MAX_MEMBERS + ').' };
     const id = await ctx.db.add('members', {
@@ -106,7 +106,7 @@ export function makeKinhive(config, ctx) {
     const m = members.find((x) => x.id === memberId);
     if (!m) memberId = members[0].id;
     if (!isPro() && week.remaining() <= 0) {
-      return { ok: false, error: 'Weekly event limit reached (up to ' + week.max + ' per week). Pro removes the limit \u2014 coming soon.' };
+      return { ok: false, error: 'Weekly event limit reached (up to ' + week.max + ' per week). Pro removes the limit.' };
     }
     const row = {
       date,
@@ -188,7 +188,7 @@ export function makeKinhive(config, ctx) {
 
   async function generateSummary(opts) {
     if (!isPro() && aiLimit.remaining() <= 0) {
-      return { ok: false, error: 'AI summary limit reached for this month (up to ' + aiLimit.max + '). Pro removes the limit \u2014 coming soon.' };
+      return { ok: false, error: 'AI summary limit reached for this month (up to ' + aiLimit.max + '). Pro removes the limit.' };
     }
     await cacheMemberNames();
     const input = await recentText(14);
@@ -202,7 +202,7 @@ export function makeKinhive(config, ctx) {
   /* ---------- CSV export (Pro) ---------- */
 
   function csvExport() {
-    if (!isPro()) return { ok: false, error: 'CSV export is a Pro feature \u2014 coming soon.' };
+    if (!isPro()) return { ok: false, error: 'CSV export is a Pro feature.' };
     return Promise.resolve((async () => {
       const events = await listEvents();
       if (!events.length) return { ok: false, error: 'No care events to export yet.' };
@@ -291,7 +291,7 @@ export function makeKinhive(config, ctx) {
     const showM = (t) => { q('mstatus').textContent = t || ''; };
     const showMed = (t) => { q('medstatus').textContent = t || ''; };
     const showData = (t) => { q('dataStatus').textContent = t || ''; };
-    if (!pro) show('Free: up to ' + week.max + ' events/week \u00b7 up to ' + aiLimit.max + ' AI summaries/month. ' + (!cfg.buyoutLink ? 'Pro is coming soon.' : 'Upgrade to Pro for no limits.'));
+    if (!pro) show('Free: up to ' + week.max + ' events/week \u00b7 up to ' + aiLimit.max + ' AI summaries/month. ' + (!cfg.buyoutLink ? '' : 'Upgrade to Pro for no limits.'));
 
     async function fillMemberSelects() {
       const members = await api.listMembers();
